@@ -1,4 +1,4 @@
-# ⚡ DSA Journal
+<h1 align="center">⚡ DSA Journal</h1># 
 
 <h3 align="center">THINK · SOLVE · OPTIMIZE</h3>
 
