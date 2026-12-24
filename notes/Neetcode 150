@@ -1,1 +1,316 @@
 
+
+# Contains Duplicate 
+
+Given an integer array `nums`, return `true` if any value appears **more than once** in the array, otherwise return `false`.
+
+nums
+ 
+value>1 then return true
+else false
+
+nums = [1,2,3,4]
+return false
+output false
+
+nums = [1,3,4,4]
+return true
+output true
+
+nums= float(input("enter your array"))
+
+
+Methods:
+1. Brute Force - This means that we iterate all the elements to the whole array to check for duplicate. For example: [1,2,3,1], here we take the first element, then compare it with the rest of them to find the duplicate, you have to do this to each element.
+		 This can be done but the space and time complexity becomes more and the searching becomes slow 
+		 **Time Complexity:** O(n² ) - is more
+		 **Space Complexity:** O(1) - is nuetral
+
+2. Sorting: We can sort the array, so when sorted all duplicate elements come beside each other. For example: [2,3,4,2,3,4], after sorting they become [2,2,3,3,4,4] and then we can iterate once and comparing them to neighbors 
+		  **Time Complexity:** O(nlogn) - is more
+		  **Space Complexity:** O(1) - is neutral 
+
+3. Hash Set: We create a hash table, and iterate through it, assume we create a hash table then we check for the first element in the map, as there is nothing it shows nothing so we add the first element, when we search for the second element in the map, if its unique its added and its done for the whole unless a duplicate is found and then the map return duplicate element. For Example: [1,2,3,1] We check for 1 in the map, the map is empty so it add the 1 then it searches for 2, there is only 1 in the map so 2 is now added, then likewise until it fins the duplicate. 
+		 Time complexity: O(n) - Efficient 
+		 Space Complexity: O(n) - Efficient
+
+**Code:**
+
+Class solution:
+	def containsDuplicate(self, nums: List[int]) -> bool:
+		hasset = set()
+		
+		 for n in nums:
+			 if n in hashset:
+				 return True
+			hashset.add(n)
+		return False 
+
+![[contains_duplicate_visualizer.html]]
+
+Youtube Link: https://www.youtube.com/watch?v=3OamzN90kPg&t=374s
+
+![[Contains Duplicate 1]]
+
+
+# Contains Duplicate
+
+**Algorithm:** hash set lookup. Remember each number seen; a repeat means there is a duplicate.
+
+## Code
+
+```python
+from typing import List
+
+class Solution:
+    def hasDuplicate(self, nums: List[int]) -> bool:
+        hashset = set()
+
+        for n in nums:
+            if n in hashset:
+                return True
+            hashset.add(n)
+        return False
+```
+
+## Flow
+
+```mermaid
+flowchart TD
+    A[Start with empty hashset] --> B{Any number left?}
+    B -- No --> F[Return False]
+    B -- Yes --> C[Take next n]
+    C --> D{Is n in hashset?}
+    D -- Yes --> E[Return True]
+    D -- No --> G[Add n to hashset]
+    G --> B
+```
+
+## Trace: nums = [1, 2, 3, 3]
+
+| Index | n | hashset before | Seen already? | Action |
+|---|---|---|---|---|
+| 0 | 1 | empty | No | Add 1 |
+| 1 | 2 | {1} | No | Add 2 |
+| 2 | 3 | {1, 2} | No | Add 3 |
+| 3 | 3 | {1, 2, 3} | Yes | Return True |
+
+## Complexity
+
+- Time: O(n) on average
+- Space: O(n)
+
+
+
+-------------
+
+# Valid Anagram
+
+2. Given two strings `s` and `t`, return `true` if the two strings are anagrams of each other, otherwise return `false`. Two strings are **anagrams** if they contain the same characters, with each character appearing the same number of times, regardless of order.
+
+
+S = "sdfasdf"
+T = "fsfsadf"
+
+My pre-analysis: We can count the string, if its not same number of characters then we can return False. If it has same number we proceed to next step, brute force can be done, by matching every element of both strings. But time and space are more. we can use hash, unlike previous problem we now need to search for character will is unique. 
+
+So here is how it would work: 
+S = "TATATAR"
+T = "TATATAT"
+
+Hash map: adds all first element of both stings, same->next character->same->next character->same->last character-> is different in both string, hashmap flags this and returns false. 
+
+
+# Valid Anagram
+
+Given two strings `s` and `t`, return `true` if they are anagrams of each other, otherwise `false`. Two strings are anagrams if they contain the same characters, each appearing the same number of times, regardless of order.
+
+**Algorithm:** frequency counting with hash maps. Count each character in both strings, then check that every count matches.
+
+Link: https://youtu.be/9UtInBqnCgA?si=crTS73K1FiOSyF5V
+
+## Code
+
+```python
+class Solution:
+    def isAnagram(self, s: str, t: str) -> bool:
+        if len(s) != len(t):
+            return False
+
+        countS, countT = {}, {}
+
+        for i in range(len(s)):
+            countS[s[i]] = 1 + countS.get(s[i], 0)
+            countT[t[i]] = 1 + countT.get(t[i], 0)
+
+        for c in countS:
+            if countS[c] != countT.get(c, 0):
+                return False
+
+        return True
+```
+
+## Flow
+
+```mermaid
+flowchart TD
+    A[Start] --> B{len of s equals len of t?}
+    B -- No --> F[Return False]
+    B -- Yes --> C[Create empty countS and countT]
+    C --> D[Loop i over each index]
+    D --> E[Increase count of s at i in countS<br/>Increase count of t at i in countT]
+    E --> G{More indexes?}
+    G -- Yes --> D
+    G -- No --> H[Loop c over keys of countS]
+    H --> I{countS of c equals countT of c?}
+    I -- No --> F
+    I -- Yes --> J{More keys?}
+    J -- Yes --> H
+    J -- No --> K[Return True]
+```
+
+## Trace: s = "racecar", t = "carrace"
+
+Counting loop:
+
+|i|s[i]|t[i]|countS after|countT after|
+|---|---|---|---|---|
+|0|r|c|{r:1}|{c:1}|
+|1|a|a|{r:1, a:1}|{c:1, a:1}|
+|2|c|r|{r:1, a:1, c:1}|{c:1, a:1, r:1}|
+|3|e|r|{r:1, a:1, c:1, e:1}|{c:1, a:1, r:2}|
+|4|c|a|{r:1, a:1, c:2, e:1}|{c:1, a:2, r:2}|
+|5|a|c|{r:1, a:2, c:2, e:1}|{c:2, a:2, r:2}|
+|6|r|e|{r:2, a:2, c:2, e:1}|{c:2, a:2, r:2, e:1}|
+
+Comparison loop:
+
+|c|countS[c]|countT[c]|Match?|
+|---|---|---|---|
+|r|2|2|Yes|
+|a|2|2|Yes|
+|c|2|2|Yes|
+|e|1|1|Yes|
+
+All counts match, so the result is `True`.
+
+## Common mistake
+
+In the loop, the `countT` line must read from `t[i]` on both sides. Writing `countT.get(s[i], 0)` reads the wrong key and gives wrong counts.
+
+## Complexity
+
+- Time: O(n), one pass to count and one pass to compare
+- Space: O(1) for lowercase letters only (at most 26 keys), otherwise O(k) for k distinct characters
+
+---
+# Two Sum
+
+
+
+nums 
+target
+
+nums = [1,2,3,4,5]
+
+i != j
+
+num[i] + num[j] = target
+
+target = 8 
+num[2] + num[4] = target [8]
+
+My pre analysis: We can use brute force; adding each element with every other element until we meet the target. 
+
+
+Post: The Brute force is good but takes too much space and time, so we use hashmap:
+build an empty hashmap and make values and index, for each value in the array an index is given,
+at start the map is empty. the way we check for the target is by subtracting the current value minus the target, the left value is to be searched in the map if it exists we return the index of both and when they both are added we get the target.
+
+For example: nums = [1,2,3,4]
+target = 7
+
+So, we create a empty hashmap 
+{
+Value    Index
+1             0
+2             1
+3             2
+}
+
+lets take the first value, which is indexed at 0 = 1, so we subtract target - value: 7 - 1 = 6, map is currently empty so we add the value.
+
+next, 7-2 (target - 2nd value) = 5, 5 does not exist in the map so we add it 
+next, 7-3 (target - 3rd value) = 4, 4 does not exist in the map so we add it
+next, 7-4 (target - 4th value) = 3, 3 does  exist in the  map, so return the value as num[2] + num[3] = target
+
+num[3] + num [4] = 7 
+
+**Algorithm:** one-pass hash map. For each number, work out the value it needs as a partner (`target - n`) and check whether that value was already seen. If yes, the stored index and the current index are the answer. If not, store the current number and its index.
+
+## Code
+
+```python
+from typing import List
+
+class Solution:
+    def twoSum(self, nums: List[int], target: int) -> List[int]:
+        seen = {}  # value -> index
+
+        for i, n in enumerate(nums):
+            diff = target - n
+            if diff in seen:
+                return [seen[diff], i]
+            seen[n] = i
+```
+
+The stored index always comes from an earlier position, so `[seen[diff], i]` already has the smaller index first.
+
+## Flow
+
+```mermaid
+flowchart TD
+    A[Start with empty seen map] --> B{Any number left?}
+    B -- No --> Z[No pair found, cannot happen per problem]
+    B -- Yes --> C[Take next n at index i]
+    C --> D[diff = target - n]
+    D --> E{Is diff in seen?}
+    E -- Yes --> F[Return seen of diff and i]
+    E -- No --> G[seen of n = i]
+    G --> B
+```
+
+## Trace: nums = [4, 5, 6], target = 10
+
+|i|n|diff|seen before|diff in seen?|Action|
+|---|---|---|---|---|---|
+|0|4|6|{}|No|Store 4 -> 0|
+|1|5|5|{4:0}|No|Store 5 -> 1|
+|2|6|4|{4:0, 5:1}|Yes, at index 0|Return [0, 2]|
+
+At i = 1, the needed partner is 5, which is the same number. It is not found because 5 is only stored after the check, so an element is never paired with itself.
+
+## Brute force for comparison
+
+```python
+class Solution:
+    def twoSum(self, nums: List[int], target: int) -> List[int]:
+        for i in range(len(nums)):
+            for j in range(i + 1, len(nums)):
+                if nums[i] + nums[j] == target:
+                    return [i, j]
+```
+
+|Approach|Time|Space|
+|---|---|---|
+|Brute force|O(n^2)|O(1)|
+|Hash map|O(n)|O(n)|
+
+## Complexity
+
+- Time: O(n), one pass with O(1) average lookups
+- Space: O(n), the map may hold almost every number
+
+-------
+# Group Anagrams
+
