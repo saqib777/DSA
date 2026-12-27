@@ -41,7 +41,7 @@ The objective is to develop strong problem-solving fundamentals while maintainin
 ## `02` / Technology Stack
 
 <p align="center">
-  <img src="https://skillicons.dev/icons?i=python,pytest,git,github,vscode" alt="Technology Stack"/>
+  <img src="https://skillicons.dev/icons?i=python,git,github,vscode" alt="Technology Stack"/>
 </p>
 
 | Technology | Application |
