@@ -47,7 +47,6 @@ The objective is to develop strong problem-solving fundamentals while maintainin
 | Technology | Application |
 |---|---|
 | Python 3 | Algorithm implementation |
-| pytest | Automated testing |
 | Git | Version control |
 | GitHub | Repository management |
 | VS Code | Development environment |
